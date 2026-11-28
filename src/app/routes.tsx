@@ -15,4 +15,4 @@ export const router = createBrowserRouter([
     path: "*",
     Component: () => <Navigate to="/" replace />,
   },
-]);
+], { basename: import.meta.env.BASE_URL });
