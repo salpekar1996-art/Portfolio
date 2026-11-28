@@ -1,0 +1,112 @@
+.nav-glitch {
+  isolation: isolate;
+}
+
+.nav-glitch__label {
+  display: inline-block;
+  position: relative;
+}
+
+.nav-glitch__slice {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-glitch:hover .nav-glitch__label,
+.nav-glitch:focus-visible .nav-glitch__label {
+  animation: nav-glitch-jitter 620ms steps(2, end) infinite;
+  text-shadow:
+    -1px 0 rgba(0, 238, 255, 0.75),
+    1px 0 rgba(247, 255, 0, 0.65);
+}
+
+.nav-glitch:hover .nav-glitch__slice--top,
+.nav-glitch:focus-visible .nav-glitch__slice--top {
+  animation: nav-glitch-top 480ms steps(2, end) infinite;
+  clip-path: polygon(0 4%, 100% 4%, 100% 45%, 0 45%);
+  color: #00eeff;
+  opacity: 0.8;
+}
+
+.nav-glitch:hover .nav-glitch__slice--bottom,
+.nav-glitch:focus-visible .nav-glitch__slice--bottom {
+  animation: nav-glitch-bottom 540ms steps(2, end) infinite reverse;
+  clip-path: polygon(0 58%, 100% 58%, 100% 96%, 0 96%);
+  color: #f7ff00;
+  opacity: 0.75;
+}
+
+.nav-glitch:focus-visible {
+  outline: 1px solid rgba(247, 255, 0, 0.65);
+  outline-offset: 2px;
+}
+
+@keyframes nav-glitch-jitter {
+  0%,
+  82%,
+  100% {
+    transform: translate(0);
+  }
+  84% {
+    transform: translate(-1px, 1px) skewX(2deg);
+  }
+  88% {
+    transform: translate(2px, 0) skewX(-3deg);
+  }
+  92% {
+    transform: translate(-2px, -1px);
+  }
+  96% {
+    transform: translate(1px, 0);
+  }
+}
+
+@keyframes nav-glitch-top {
+  0%,
+  72%,
+  100% {
+    transform: translate(0);
+  }
+  76% {
+    transform: translate(-3px, -1px);
+  }
+  84% {
+    transform: translate(3px, 1px);
+  }
+  92% {
+    transform: translate(-1px, 0);
+  }
+}
+
+@keyframes nav-glitch-bottom {
+  0%,
+  68%,
+  100% {
+    transform: translate(0);
+  }
+  74% {
+    transform: translate(3px, 1px);
+  }
+  82% {
+    transform: translate(-2px, -1px);
+  }
+  90% {
+    transform: translate(2px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-glitch:hover .nav-glitch__label,
+  .nav-glitch:focus-visible .nav-glitch__label,
+  .nav-glitch:hover .nav-glitch__slice,
+  .nav-glitch:focus-visible .nav-glitch__slice {
+    animation: none;
+  }
+
+  .nav-glitch:hover .nav-glitch__slice,
+  .nav-glitch:focus-visible .nav-glitch__slice {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Atharva Salpekar",
+  "description": "Product Designer with 3+ years turning business problems into intuitive digital products — end-to-end UX across SaaS, agri-tech, and hospitality platforms.",
+  "icons": {
+    "icon": "/.figma/make/favicon.png"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
